@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int n, i;
+    char items[50][50];
+    float price[50], total = 0, grandTotal = 0;
+    
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++) {
+        printf("Item %d name: ", i + 1);
+        scanf("%s", items[i]);
+        printf("Price: ");
+        scanf("%f", &price[i]);
+        total += price[i];
+    }
+
+    printf("\n------ BILL ------\n");
+    for(i = 0; i < n; i++) {
+        printf("%-15s %.2f\n", items[i], price[i]);
+    }
+
+    grandTotal = total;
+    printf("------------------\n");
+    printf("Total: %.2f\n", grandTotal);
+
+    return 0;
+}
